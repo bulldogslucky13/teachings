@@ -14,15 +14,15 @@ const { THEME, W, H, ASSETS, WORDMARK } = require("./theme");
 const { paginate, paginateLines, plainLength } = require("./paginate");
 
 const SIZES = {
-	scripture: { max: 48, mid: 44, min: 40, page: 300 },
+	scripture: { max: 48, mid: 44, min: 40, page: 210 },
 	quote: { roomy: 36, min: 32, page: 340 },
 	// one slide per discussion, at the largest size that fits (chars per line ≈ charsPerInchPt × width ÷ size)
-	discussion: { maxSize: 34, minSize: 18, charsPerInchPt: 150, paraSpace: 8 },
+	discussion: { maxSize: 34, minSize: 18, charsPerInchPt: 165, paraSpace: 8 },
 	// poetry: one row ≈ size × lineSpacing; chars per row from the same estimate
 	poetry: { size: 40, lineSpacing: 1.08, indent: 0.6 },
 };
-// measured on Keynote renders of MORVA (all caps): ~150 chars per inch at 1pt
-const CHARS_PER_INCH_PT = 150;
+// measured on Keynote renders of MORVA (all caps): ~160 chars per inch at 1pt
+const CHARS_PER_INCH_PT = 160;
 
 const ROOT = path.resolve(__dirname, "..");
 const asset = (key) => path.join(ROOT, ASSETS[key].path);
@@ -84,11 +84,32 @@ class Deck {
 		return s;
 	}
 
-	// Opening slide for one week: its theme word, large, and the passage.
-	sermonTitle({ title, passage }) {
+	// Opening slide for one week: its theme word, large, the message title (`subtitle`)
+	// in gold beneath it, and the passage.
+	sermonTitle({ title, subtitle, passage }) {
 		const s = this.slide();
-		this.text(s, title.toUpperCase(), { x: BODY.x, y: 1.7, w: BODY.w, h: 2.3, fontSize: 138, charSpacing: 6, align: "center", valign: "bottom", objectName: "Title" });
-		if (passage) this.text(s, passage, { x: BODY.x, y: 4.25, w: BODY.w, h: 0.7, fontSize: 30, charSpacing: 6, color: this.C.accent1, align: "center", valign: "top", objectName: "Passage" });
+		const top = subtitle ? 1.2 : 1.7;
+		this.text(s, title.toUpperCase(), { x: BODY.x, y: top, w: BODY.w, h: 2.3, fontSize: 138, charSpacing: 6, align: "center", valign: "bottom", objectName: "Title" });
+		let y = top + 2.55;
+		if (subtitle) {
+			this.text(s, subtitle, { x: BODY.x, y, w: BODY.w, h: 0.8, fontSize: 40, color: this.C.accent1, align: "center", valign: "top", objectName: "Message title" });
+			y += 0.95;
+		}
+		if (passage) this.text(s, passage, { x: BODY.x, y, w: BODY.w, h: 0.7, fontSize: 28, charSpacing: 6, color: subtitle ? this.C.accent2 : this.C.accent1, align: "center", valign: "top", objectName: "Passage" });
+		return s;
+	}
+
+	// The message's main points, numbered, each with its Scripture beneath.
+	// points: [{ text, ref }]
+	outline({ points }) {
+		const s = this.slide();
+		const size = points.length > 3 ? 38 : 44;
+		const refSize = 26;
+		const runs = points.flatMap((p, i) => [
+			{ text: p.text, options: { bullet: { type: "number" }, fontSize: size, breakLine: true, paraSpaceBefore: i ? 12 : 0 } },
+			{ text: p.ref || "", options: { fontSize: refSize, color: this.C.accent2, indentLevel: 1, breakLine: i < points.length - 1 } },
+		]);
+		this.text(s, runs, { ...BODY, lineSpacingMultiple: 1.0, valign: "middle", objectName: "Outline" });
 		return s;
 	}
 
@@ -98,7 +119,14 @@ class Deck {
 		const s = this.slide();
 		const n = plainLength(text);
 		const fontSize = n <= 70 ? 60 : n <= 130 ? 50 : 42;
-		this.text(s, emphasize(text, {}, { color: this.C.accent1 }), {
+		// each "\n" starts a new paragraph, the way Keynote stores line breaks
+		const lines = text.split("\n");
+		const runs = lines.flatMap((line, i) => {
+			const parts = emphasize(line, {}, { color: this.C.accent1 });
+			if (i < lines.length - 1) parts[parts.length - 1].options.breakLine = true;
+			return parts;
+		});
+		this.text(s, runs, {
 			x: BODY.x + 0.4,
 			y: BODY.y,
 			w: BODY.w - 0.8,
@@ -137,7 +165,8 @@ class Deck {
 		const box = this.scriptureBox();
 		const rowH = (P.size * P.lineSpacing * 1.2) / 72;
 		const perRow = (indented) => (CHARS_PER_INCH_PT * (box.w - (indented ? P.indent : 0))) / P.size;
-		const rows = (line) => Math.max(1, Math.ceil(plainLength(line.replace(/^\|/, "")) / perRow(line.startsWith("|"))));
+		// a raised verse number takes about one character's width, not the four of "[n] "
+		const rows = (line) => Math.max(1, Math.ceil(plainLength(line.replace(/^\|/, "").replace(/\[\d+\]\s?/g, "#")) / perRow(line.startsWith("|"))));
 		const maxRows = Math.floor(box.h / rowH);
 		return paginateLines(lines, maxRows, rows).map((page) => {
 			const s = this.scriptureFrame(ref);
