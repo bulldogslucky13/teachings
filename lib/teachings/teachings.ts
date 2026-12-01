@@ -1567,8 +1567,7 @@ const teachings: Teaching[] = [
 		description:
 			"What is Christian hope? In the first week of our Advent series, we see that the hope Christ purchased for us is unlike anything the world can offer. It isn't the false hope of Christmas Eve, in something that might or might not come to pass, but hope in the promises of a faithful God. Christian hope is rooted in God, \"the God of hope\" (Romans 15:13), in whom His people have always set their hope. It is given by God, as the Holy Spirit fills us so that we abound in hope, and so we can pray for it when we lack it. And it is made beautiful through trial: for those who love God, all things work together for good, conforming us to the image of His Son (Romans 8:28-30). Paul describes an affliction in Asia so heavy that he \"despaired of life itself\" (2 Corinthians 1:8-10), yet a few chapters later he calls that same suffering a \"light momentary affliction\" compared with the eternal weight of glory it is preparing (2 Corinthians 4:17). With him, we learn that our hope is not that we will escape hardship, but that God will use every hardship for our good.",
 		coverPhoto: "11-29-26_advent-2026.jpg",
-		// TODO: replace with the YouTube embed URL before merging
-		videoUrl: "https://www.youtube.com/embed/PLACEHOLDER",
+		videoUrl: "https://www.youtube.com/embed/HANhjG_TvgA",
 		notesUrl:
 			"https://schtowkzjmfht9nx.public.blob.vercel-storage.com/teaching-notes/11-29-26_hope.pdf",
 		series: "Advent 2026",
