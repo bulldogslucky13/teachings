@@ -1644,8 +1644,7 @@ const teachings: Teaching[] = [
 		description:
 			'What do we do when the work God has called us to looks small? Haggai\'s third message came about a month into the rebuilding, in the middle of the Feast of Booths, to a people whose older men had wept when they saw the foundation of a house that looked "as nothing" beside Solomon\'s (Haggai 2:3; Ezra 3:12). The Lord meets that discouragement with three encouragements. For today, "Work, for I am with you" (Haggai 2:4): His Spirit remains in their midst, and under the New Covenant He puts His Spirit within us and causes us to walk in His statutes (Ezekiel 36:27). From the past, He points them back to the Exodus, where He displayed His power so that His name would be proclaimed in all the earth (Exodus 9:16), proof that He is able to do anything He desires for His people and will keep every promise He has made. And for the future, He will shake the heavens and the earth (Hebrews 12:26-27) and fill His house with glory: "The latter glory of this house shall be greater than the former" (Haggai 2:9), looking ahead to the millennial reign of Christ and to the new heaven and new earth, where God will dwell with His people (Revelation 21:1-4). Far from making us no earthly good, being heavenly minded compels us to work for His glory today.',
 		coverPhoto: "8-31-25_haggai.jpg",
-		// TODO: replace with the YouTube embed URL before merging
-		videoUrl: "https://www.youtube.com/embed/PLACEHOLDER",
+		videoUrl: "https://www.youtube.com/embed/xAL6Drt75Ao",
 		notesUrl:
 			"https://schtowkzjmfht9nx.public.blob.vercel-storage.com/teaching-notes/8-31-25_haggai-2-1-9.pdf",
 		series: "Merge - Haggai",
