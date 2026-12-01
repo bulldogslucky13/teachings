@@ -1646,6 +1646,8 @@ const teachings: Teaching[] = [
 		coverPhoto: "8-31-25_haggai.jpg",
 		// TODO: replace with the YouTube embed URL before merging
 		videoUrl: "https://www.youtube.com/embed/PLACEHOLDER",
+		notesUrl:
+			"https://schtowkzjmfht9nx.public.blob.vercel-storage.com/teaching-notes/8-31-25_haggai-2-1-9.pdf",
 		series: "Merge - Haggai",
 		scripture: [
 			{
@@ -1739,6 +1741,8 @@ const teachings: Teaching[] = [
 		coverPhoto: "8-31-25_haggai.jpg",
 		// TODO: replace with the YouTube embed URL before merging
 		videoUrl: "https://www.youtube.com/embed/PLACEHOLDER",
+		notesUrl:
+			"https://schtowkzjmfht9nx.public.blob.vercel-storage.com/teaching-notes/9-7-25_haggai-2-10-23.pdf",
 		series: "Merge - Haggai",
 		scripture: [
 			{
