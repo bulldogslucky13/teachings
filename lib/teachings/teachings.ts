@@ -1739,8 +1739,7 @@ const teachings: Teaching[] = [
 		description:
 			'Why would the Lord call His people\'s work and their offerings unclean? In the last week of our study in Haggai, the Lord puts two questions of the Law to the priests (Leviticus 6:27; Numbers 19:11-13), and their answers set the principle: holiness is not contagious, but uncleanness is. So it was with Israel. While they lived in habitual disobedience, "every work of their hands" and what they offered was unclean (Haggai 2:14), and the blight, mildew and hail that struck their harvests were the very curses He had warned of in Deuteronomy 28, sent so that they would turn to Him. Repentance does not always remove sin\'s consequences, but now that they had returned to the work, the Lord promises, "from this day on I will bless you" (Haggai 2:19). That blessing looks ahead: the Lord will shake the heavens and the earth, overthrow the kingdoms of the nations, and make Zerubbabel His servant and His signet ring (Haggai 2:23), reversing the judgment on his grandfather Jehoiachin (Jeremiah 22:24). Zerubbabel stands in the line of Jesus (Matthew 1:12), and the promise is fulfilled when Christ returns to rule on the throne of David (Revelation 19:11-16). Until that day, we set our hope on His return and pursue holiness, because the God who sanctifies His people is holy (1 Peter 1:13-16).',
 		coverPhoto: "8-31-25_haggai.jpg",
-		// TODO: replace with the YouTube embed URL before merging
-		videoUrl: "https://www.youtube.com/embed/PLACEHOLDER",
+		videoUrl: "https://www.youtube.com/embed/P_sK7gV-02I",
 		notesUrl:
 			"https://schtowkzjmfht9nx.public.blob.vercel-storage.com/teaching-notes/9-7-25_haggai-2-10-23.pdf",
 		series: "Merge - Haggai",
