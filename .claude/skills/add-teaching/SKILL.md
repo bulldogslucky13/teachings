@@ -126,13 +126,14 @@ https://schtowkzjmfht9nx.public.blob.vercel-storage.com/teaching-notes/M-D-YY_<s
 
 When the YouTube link or notes PDF isn't available yet:
 
-- `videoUrl`: `"https://www.youtube.com/embed/PLACEHOLDER"`. Say in the PR that it must
-  be replaced before merging; a placeholder that ships shows a broken player.
+- `videoUrl`: `"https://www.youtube.com/embed/PLACEHOLDER"`. A placeholder that ships
+  shows a broken player, so a PR with one is opened as a **draft** (see "Check").
 - `notesUrl`: leave it out until the PDF exists (it is optional).
 
 When Cameron sends the link later, convert it to the embed form
 (`https://www.youtube.com/embed/<id>`; take the id from `watch?v=`, `youtu.be/` or
-`/live/` links) and update the same PR.
+`/live/` links), push it to the same PR, tick its box in the PR description, and mark
+the PR ready for review (`gh pr ready <number>`) once nothing is left to fill.
 
 ## Check
 
@@ -142,6 +143,10 @@ When Cameron sends the link later, convert it to the embed form
    series page should list the teachings in order.
 3. Commit on a branch named for the teaching and open a PR titled like
    `Add '<Title>' teaching and flip featured to it`. The body says which series it
-   joins and lists any placeholders still to fill.
+   joins and lists each placeholder still to fill as an unticked checkbox under
+   "Before merging".
+   - Any placeholder left (usually the video link): open it as a draft,
+     `gh pr create --draft`, so it can't be merged by mistake.
+   - Nothing left to fill: open it ready for review.
 
 Then offer the YouTube title and description (the `youtube-description` skill).
