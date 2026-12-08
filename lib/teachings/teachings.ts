@@ -1841,7 +1841,7 @@ const teachings: Teaching[] = [
 		description:
 			'What is the peace Jesus came to bring? In the second week of our Advent series, we see that the angels\' promise of "on earth peace" (Luke 2:14) holds two kinds of peace. First, Jesus came to bring us peace with God. Apart from Christ we were not neutral toward God but His enemies, yet in Christ God reconciled us to Himself, "making peace by the blood of his cross" (2 Corinthians 5:17-21; Romans 5:1, 10; Colossians 1:19-20). Peace with God is about our standing. Second, Jesus came to bring us the peace of God (John 14:27). The peace of God is about our heart: a personal peace, the fruit of the Spirit, unlike anything the world gives, that holds "at all times in every way," even when things go poorly (2 Thessalonians 3:16). That peace begins with being made at peace with God, and it grows as we flee sin and pursue peace (2 Timothy 2:22) and fix our minds on the things of God (Philippians 4:7-9; Isaiah 26:3). Jesus came to give us peace with God, so we can have the peace of God.',
 		coverPhoto: "11-29-26_advent-2026.jpg",
-		videoUrl: "https://www.youtube.com/embed/PLACEHOLDER",
+		videoUrl: "https://www.youtube.com/embed/e6mYzPZxC80",
 		notesUrl:
 			"https://schtowkzjmfht9nx.public.blob.vercel-storage.com/teaching-notes/12-6-26_peace.pdf",
 		series: "Advent 2026",
