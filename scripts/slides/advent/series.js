@@ -14,6 +14,7 @@ module.exports = [
 		title: "Hope",
 		passage: "",
 		readAhead: [],
+		taught: true,
 	},
 	{
 		number: "02",
@@ -22,5 +23,6 @@ module.exports = [
 		title: "Peace",
 		passage: "",
 		readAhead: [],
+		taught: true,
 	},
 ];
