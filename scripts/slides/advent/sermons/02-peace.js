@@ -192,6 +192,11 @@ module.exports = {
 			questions: [
 				'Re-read 2 Timothy 2:22. How are “fleeing youthful passions” and Godly “peace” connected?',
 				'Re-read Isaiah 26:3. What is your mind "stayed" on during finals week? How could you fix it on the Lord?',
+			],
+		});
+		deck.discussion({
+			label: "Discussion",
+			questions: [
 				"Are you experiencing the peace of God right now? What can your table pray for you?",
 				"Re-read Philippians 4:7. How would you define Paul’s “peace that surpasses all understanding”? Share a time you experienced it.",
 				"Why do you think we discuss peace during Advent?",
