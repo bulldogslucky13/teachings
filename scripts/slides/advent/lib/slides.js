@@ -105,10 +105,13 @@ class Deck {
 		const s = this.slide();
 		const size = points.length > 3 ? 38 : 44;
 		const refSize = 26;
-		const runs = points.flatMap((p, i) => [
-			{ text: p.text, options: { bullet: { type: "number" }, fontSize: size, breakLine: true, paraSpaceBefore: i ? 12 : 0 } },
-			{ text: p.ref || "", options: { fontSize: refSize, color: this.C.accent2, indentLevel: 1, breakLine: i < points.length - 1 } },
-		]);
+		// a point without a ref gets no empty ref line under it
+		const runs = points.flatMap((p, i) => {
+			const last = i === points.length - 1;
+			const point = { text: p.text, options: { bullet: { type: "number" }, fontSize: size, breakLine: !!p.ref || !last, paraSpaceBefore: i ? 12 : 0 } };
+			if (!p.ref) return [point];
+			return [point, { text: p.ref, options: { fontSize: refSize, color: this.C.accent2, indentLevel: 1, breakLine: !last } }];
+		});
 		this.text(s, runs, { ...BODY, lineSpacingMultiple: 1.0, valign: "middle", objectName: "Outline" });
 		return s;
 	}
